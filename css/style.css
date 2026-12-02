@@ -1,0 +1,258 @@
+/* Variables */
+:root {
+  --cream: #fdf8ef;
+  --oat: #f3e9d7;
+  --sage: #7d9a6f;
+  --sage-dark: #4f6b44;
+  --moss: #33472c;
+  --clay: #c8714e;
+  --clay-dark: #9c4f31;
+  --bark: #4a3728;
+  --stone: #d9d1c3;
+  --stone-dark: #8a8072;
+  --white: #ffffff;
+  --error: #a83a2a;
+  --success-bg: #e3eedb;
+  --radius: 14px;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-head: "Fredoka", "Nunito", sans-serif;
+}
+
+/*  Base  */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--bark);
+  background: var(--cream);
+}
+
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.2; color: var(--moss); }
+h1 { font-size: 1.75rem; margin: 0; }
+h2 { font-size: 1.35rem; margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+button, input { font: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+[hidden] { display: none !important; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -3rem;
+  background: var(--moss); color: var(--white);
+  padding: 0.5rem 1rem; border-radius: var(--radius); z-index: 10;
+}
+.skip-link:focus { top: 1rem; }
+
+/*  Header and footer */
+.site-header {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--sage-dark); color: var(--cream);
+}
+.site-header h1 { color: var(--cream); }
+.logo { width: 48px; height: 48px; color: var(--oat); flex-shrink: 0; }
+.tagline { margin: 0; font-size: 0.95rem; }
+
+.site-footer {
+  text-align: center; font-size: 0.9rem;
+  padding: 1.5rem 1rem; color: var(--stone-dark);
+}
+
+/*  Layout (narrow first)  */
+.layout {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--white);
+  border: 2px solid var(--oat);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  min-width: 0;
+}
+
+.step-num {
+  display: inline-grid; place-items: center;
+  width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--sage); color: var(--white); font-size: 1rem;
+}
+
+.hint { margin: 0 0 0.75rem; font-size: 0.95rem; }
+.hint-inline { font-family: var(--font-body); font-weight: 400; font-size: 0.9rem; color: var(--bark); }
+
+/*  Choice buttons (dates, times)  */
+.choice-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.choice {
+  min-width: 4.25rem; min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--sage);
+  border-radius: 10px;
+  background: var(--white); color: var(--moss);
+  font-weight: 700; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center;
+}
+.choice span { font-weight: 400; font-size: 0.85rem; }
+.choice:hover { background: var(--success-bg); }
+.choice[aria-pressed="true"] { background: var(--sage-dark); border-color: var(--sage-dark); color: var(--white); }
+
+.choice:disabled, .seat:disabled {
+  background: var(--stone); border-color: var(--stone);
+  color: var(--stone-dark); cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/*  Seat step  */
+.back-btn { margin-bottom: 0.75rem; }
+
+.banner {
+  margin: 0 0 1rem; padding: 0.6rem 0.9rem;
+  background: var(--oat); border-radius: 10px;
+}
+
+.floorplan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding: 1rem;
+  background: var(--oat);
+  border: 2px dashed var(--stone-dark);
+  border-radius: var(--radius);
+}
+
+.seat {
+  min-height: 4rem;
+  padding: 0.5rem;
+  border: 2px solid var(--clay);
+  border-radius: 12px;
+  background: var(--white); color: var(--bark);
+  font-weight: 700; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.seat:hover:not(:disabled) { background: #f8e3d8; }
+.seat--couch { border-radius: 24px; }
+.seat--table { border-radius: 50%; }
+.seat-status { font-size: 0.8rem; font-weight: 400; text-decoration: none; display: block; }
+
+.floorplan-label {
+  grid-column: 1 / -1; margin: 0.25rem 0 0;
+  text-align: center; font-size: 0.85rem; color: var(--stone-dark);
+}
+
+.legend { font-size: 0.9rem; display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.legend-swatch { display: inline-block; width: 1rem; height: 1rem; border-radius: 4px; }
+.legend-swatch--free { background: var(--white); border: 2px solid var(--clay); }
+.legend-swatch--booked { background: var(--stone); }
+
+/*  Messages  */
+.message { margin: 0.75rem 0 0; padding: 0.7rem 0.9rem; border-radius: 10px; }
+.message--info { background: var(--oat); }
+.message--success { background: var(--success-bg); color: var(--moss); font-weight: 700; border-left: 5px solid var(--sage-dark); border-radius: 0 10px 10px 0; }
+
+/*  Reservations  */
+.count { font-family: var(--font-body); font-size: 1rem; color: var(--bark); }
+.reservation-list { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+
+.reservation {
+  width: 100%; text-align: left;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--oat); border-radius: 10px;
+  background: var(--cream); color: var(--bark); cursor: pointer;
+  display: flex; flex-direction: column;
+}
+.reservation:hover { border-color: var(--sage); }
+.reservation-when { font-weight: 700; }
+.reservation-seat { font-size: 0.9rem; }
+
+/*  Buttons  */
+.btn {
+  min-height: 2.75rem; padding: 0.5rem 1.1rem;
+  border-radius: 999px; border: 2px solid transparent;
+  font-weight: 700; cursor: pointer;
+}
+.btn--primary { background: var(--sage-dark); color: var(--white); }
+.btn--primary:hover { background: var(--moss); }
+.btn--ghost { background: transparent; border-color: var(--sage); color: var(--moss); }
+.btn--ghost:hover { background: var(--success-bg); }
+.btn--danger { background: var(--clay-dark); color: var(--white); }
+.btn--danger:hover { background: #7d3d25; }
+.btn--small { min-height: 2.25rem; font-size: 0.9rem; }
+
+.icon-btn {
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: none; background: var(--oat); color: var(--bark); cursor: pointer;
+}
+
+/*  Dialogs  */
+.dialog {
+  width: min(28rem, calc(100% - 2rem));
+  border: none; border-radius: var(--radius);
+  padding: 1.25rem; color: var(--bark); background: var(--white);
+}
+.dialog::backdrop { background: rgba(51, 71, 44, 0.55); }
+.dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.dialog-header h2 { margin: 0; }
+.booking-when { margin: 0.25rem 0 1rem; font-weight: 700; }
+
+.field { margin-bottom: 0.9rem; }
+.field label { display: block; font-weight: 700; margin-bottom: 0.25rem; }
+.field input {
+  width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem;
+  border: 2px solid var(--stone-dark); border-radius: 10px; background: var(--white); color: var(--bark);
+}
+.field input[aria-invalid="true"] { border-color: var(--error); background: #fbeeeb; }
+.field-error { margin: 0.3rem 0 0; color: var(--error); font-size: 0.9rem; font-weight: 700; }
+.field-error::before { content: "⚠ "; }
+
+.dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+
+.details { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 1rem 0; }
+.details dt { font-weight: 700; }
+.details dd { margin: 0; overflow-wrap: anywhere; }
+
+/*  Wide screens  */
+@media (min-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-areas:
+      "date seat"
+      "res  fact";
+    align-items: start;
+    padding: 1.5rem;
+    gap: 1.25rem;
+  }
+  .step-date { grid-area: date; }
+  .step-seat { grid-area: seat; }
+  .my-reservations { grid-area: res; }
+  .cat-fact { grid-area: fact; }
+
+  .back-btn { display: none; }
+  .floorplan { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  h1 { font-size: 2rem; }
+}
+
+/* Phone: JavaScript will hide the step not in use (one task at a time) */
+@media (max-width: 799px) {
+  .is-hidden-on-phone { display: none; }
+  .cat-fact { order: 4; }
+}
