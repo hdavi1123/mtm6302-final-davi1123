@@ -29,34 +29,15 @@
 
     <!-- F1: Pick My Date & Time -->
     <section id="step-date" class="panel step-date" aria-labelledby="date-heading">
-      <h2 id="date-heading"><span class="step-num">1</span> Pick a date</h2>
-      <p class="hint">You can book up to 7 days ahead.</p>
-      <ul id="date-list" class="choice-list date-list">
-        <li><button type="button" class="choice" data-date="2026-12-01">Tue<span>Dec 1</span></button></li>
-        <li><button type="button" class="choice" data-date="2026-12-02" aria-pressed="true">Wed<span>Dec 2</span></button></li>
-        <li><button type="button" class="choice" data-date="2026-12-03">Thu<span>Dec 3</span></button></li>
-        <li><button type="button" class="choice" data-date="2026-12-04">Fri<span>Dec 4</span></button></li>
-        <li><button type="button" class="choice" data-date="2026-12-05">Sat<span>Dec 5</span></button></li>
-        <li><button type="button" class="choice" data-date="2026-12-06">Sun<span>Dec 6</span></button></li>
-        <li><button type="button" class="choice" data-date="2026-12-07" disabled>Mon<span>Closed</span></button></li>
-      </ul>
+      <h2 id="date-heading" tabindex="-1"><span class="step-num">1</span> Pick a date</h2>
+      <p class="hint">You can book up to 7 days ahead. We're closed Mondays.</p>
+      <ul id="date-list" class="choice-list date-list"></ul>
 
       <h3 id="time-heading">Pick an arrival time <span class="hint-inline">(each booking is 1 hour)</span></h3>
-      <ul id="time-list" class="choice-list time-list" aria-labelledby="time-heading">
-        <li><button type="button" class="choice" data-hour="10">10:00</button></li>
-        <li><button type="button" class="choice" data-hour="11">11:00</button></li>
-        <li><button type="button" class="choice" data-hour="12" disabled>12:00<span class="sr-only"> full</span></button></li>
-        <li><button type="button" class="choice" data-hour="13">13:00</button></li>
-        <li><button type="button" class="choice" data-hour="14" aria-pressed="true">14:00</button></li>
-        <li><button type="button" class="choice" data-hour="15">15:00</button></li>
-        <li><button type="button" class="choice" data-hour="16">16:00</button></li>
-        <li><button type="button" class="choice" data-hour="17">17:00</button></li>
-        <li><button type="button" class="choice" data-hour="18">18:00</button></li>
-        <li><button type="button" class="choice" data-hour="19">19:00</button></li>
-      </ul>
+      <ul id="time-list" class="choice-list time-list" aria-labelledby="time-heading" hidden></ul>
 
       <!-- Initial state: shown before a date is picked -->
-      <p id="time-initial" class="message message--info" hidden>Pick a date to see available times.</p>
+      <p id="time-initial" class="message message--info">Pick a date to see available times.</p>
       <!-- Empty state: shown when a date has no free times -->
       <p id="time-empty" class="message message--info" hidden>No reservations available on this date. Try another day.</p>
     </section>
@@ -64,50 +45,36 @@
     <!-- F2: Pick My Seat -->
     <section id="step-seat" class="panel step-seat" aria-labelledby="seat-heading">
       <button type="button" id="back-btn" class="btn btn--ghost back-btn">← Change date or time</button>
-      <p id="viewing-banner" class="banner">Viewing: <strong>Wed Dec 2 at 14:00</strong></p>
+      <p id="viewing-banner" class="banner" hidden></p>
 
-      <h2 id="seat-heading"><span class="step-num">2</span> Pick your seat</h2>
+      <h2 id="seat-heading" tabindex="-1"><span class="step-num">2</span> Pick your seat</h2>
       <div id="floorplan" class="floorplan" role="group" aria-label="Café floorplan">
         <button type="button" class="seat seat--armchair" data-seat="window-a">Window Armchair A</button>
         <button type="button" class="seat seat--armchair" data-seat="window-b">Window Armchair B</button>
-        <button type="button" class="seat seat--couch" data-seat="couch-1" disabled>Big Comfy Couch<span class="seat-status">Booked</span></button>
+        <button type="button" class="seat seat--couch" data-seat="couch-1">Big Comfy Couch</button>
         <button type="button" class="seat seat--nook" data-seat="nook">Cozy Nook</button>
         <button type="button" class="seat seat--table" data-seat="table-1">Table 1</button>
-        <button type="button" class="seat seat--table" data-seat="table-2" disabled>Table 2<span class="seat-status">Booked</span></button>
+        <button type="button" class="seat seat--table" data-seat="table-2">Table 2</button>
         <button type="button" class="seat seat--bench" data-seat="cat-tree">Cat Tree Bench</button>
         <button type="button" class="seat seat--armchair" data-seat="fireside">Fireside Armchair</button>
         <p class="floorplan-label" aria-hidden="true">Counter · Entrance</p>
       </div>
+      <p id="seat-initial" class="message message--info">Pick a date and arrival time to see which seats are free.</p>
       <p class="legend"><span class="legend-swatch legend-swatch--free"></span> Available &nbsp; <span class="legend-swatch legend-swatch--booked"></span> Booked</p>
 
       <!-- Status area for success / cancel confirmations -->
       <div id="status" class="status" role="status" aria-live="polite">
-        <p id="status-success" class="message message--success" hidden>✓ Cozy Nook booked for Wed Dec 2, 14:00-15:00.</p>
-        <p id="status-cancel" class="message message--success" hidden>Reservation cancelled.</p>
-        <p id="status-cleared" class="message message--success" hidden>All reservations cleared.</p>
+        <p id="status-message" class="message message--success" hidden></p>
       </div>
     </section>
 
     <!-- F4 / F5: View and cancel reservations -->
     <section id="my-reservations" class="panel my-reservations" aria-labelledby="res-heading">
-      <h2 id="res-heading">My reservations <span id="res-count" class="count">(2)</span></h2>
-      <ul id="reservation-list" class="reservation-list">
-        <li>
-          <button type="button" class="reservation" data-id="r-1764694800000">
-            <span class="reservation-when">Wed Dec 2 · 14:00-15:00</span>
-            <span class="reservation-seat">Big Comfy Couch</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="reservation" data-id="r-1764698400000">
-            <span class="reservation-when">Wed Dec 2 · 15:00-16:00</span>
-            <span class="reservation-seat">Big Comfy Couch</span>
-          </button>
-        </li>
-      </ul>
+      <h2 id="res-heading" tabindex="-1">My reservations <span id="res-count" class="count">(0)</span></h2>
+      <ul id="reservation-list" class="reservation-list"></ul>
       <!-- Empty state -->
-      <p id="res-empty" class="message message--info" hidden>You have no reservations yet. Pick a date to get started.</p>
-      <button type="button" id="clear-btn" class="btn btn--ghost btn--small">Clear all my reservations</button>
+      <p id="res-empty" class="message message--info">You have no reservations yet. Pick a date to get started.</p>
+      <button type="button" id="clear-btn" class="btn btn--ghost btn--small" hidden>Clear all my reservations</button>
     </section>
 
     <!-- Wide-screen filler content -->
@@ -121,10 +88,11 @@
   <dialog id="booking-dialog" class="dialog" aria-labelledby="booking-title">
     <form id="booking-form" class="booking-form" novalidate>
       <div class="dialog-header">
-        <h2 id="booking-title">Book Cozy Nook</h2>
+        <h2 id="booking-title">Book a seat</h2>
         <button type="button" class="icon-btn" data-close aria-label="Close booking form">✕</button>
       </div>
-      <p id="booking-when" class="booking-when">Wed Dec 2 · 14:00-15:00 (1 hour)</p>
+      <p id="booking-when" class="booking-when"></p>
+      <p id="form-error" class="field-error" hidden></p>
 
       <div class="field">
         <label for="name">Name</label>
@@ -156,10 +124,10 @@
       <button type="button" class="icon-btn" data-close aria-label="Close reservation details">✕</button>
     </div>
     <dl class="details">
-      <dt>Seat</dt><dd id="details-seat">Big Comfy Couch</dd>
-      <dt>When</dt><dd id="details-when">Wed Dec 2 · 14:00-15:00</dd>
-      <dt>Name</dt><dd id="details-name">Sam Lee</dd>
-      <dt>Contact</dt><dd id="details-contact">613-555-0142 · sam@example.com</dd>
+      <dt>Seat</dt><dd id="details-seat"></dd>
+      <dt>When</dt><dd id="details-when"></dd>
+      <dt>Name</dt><dd id="details-name"></dd>
+      <dt>Contact</dt><dd id="details-contact"></dd>
     </dl>
     <div class="dialog-actions">
       <button type="button" class="btn btn--ghost" data-close>Close</button>

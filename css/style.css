@@ -152,6 +152,13 @@ button, input { font: inherit; }
 .seat:hover:not(:disabled) { background: #f8e3d8; }
 .seat--couch { border-radius: 24px; }
 .seat--table { border-radius: 50%; }
+
+/* Before a date and time are picked: seats are disabled but not "booked" */
+.floorplan.is-waiting .seat:disabled {
+  background: var(--white); border-color: var(--stone); color: var(--stone-dark);
+  text-decoration: none; cursor: default;
+}
+
 .seat-status { font-size: 0.8rem; font-weight: 400; text-decoration: none; display: block; }
 
 .floorplan-label {
@@ -251,7 +258,7 @@ button, input { font: inherit; }
   h1 { font-size: 2rem; }
 }
 
-/* Phone: JavaScript will hide the step not in use (one task at a time) */
+/* Phone: JavaScript hides the step not in use (one task at a time) */
 @media (max-width: 799px) {
   .is-hidden-on-phone { display: none; }
   .cat-fact { order: 4; }
