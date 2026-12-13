@@ -217,4 +217,4 @@
  - GitHub Pages link
  - Action: Repeat T11, T15, T18, T22
  - ER: Same results as local
- - Results
+ - Results: Booking, refresh, cancel and clear all worked on the published site. Checked on my phone (Iphone 13 pro) and laptop
