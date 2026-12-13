@@ -1,4 +1,4 @@
-/* =====================================================================
+/* 
    Curious Cat Café – Seat Reservations
    main.js — working application code (final submission)
 
@@ -7,12 +7,12 @@
    2. DOM references         6. Event handlers (core interactions)
    3. Storage functions      7. Event listeners
    4. Logic / helpers        8. Startup
-   ===================================================================== */
+*/
 
 
-/* ---------------------------------------------------------------------
+/* 
    1. SETTINGS AND DATA (variables and objects)
-   --------------------------------------------------------------------- */
+*/
 
 const STORAGE_KEY = "curiousCatCafe.reservations";
 
@@ -34,7 +34,7 @@ const SEATS = [
   { id: "fireside", name: "Fireside Armchair", type: "armchair" }
 ];
 
-// Application state (kept separate from DOM references)
+// Application state 
 let $reservations = [];          // the user's bookings, saved in Local Storage
 let $sampleBookings = [];        // simulated "other customer" bookings, not saved
 let $selectedDate = null;        // "YYYY-MM-DD"
@@ -44,9 +44,9 @@ let $activeReservationId = null; // reservation open in the details dialog
 let $lastTrigger = null;         // button that opened a dialog, to return focus
 
 
-/* ---------------------------------------------------------------------
+/* 
    2. DOM REFERENCES
-   --------------------------------------------------------------------- */
+  */
 
 const $dateList = document.querySelector("#date-list");
 const $dateHeading = document.querySelector("#date-heading");
@@ -77,9 +77,9 @@ const $cancelBtn = document.querySelector("#cancel-btn");
 const FIELDS = ["name", "phone", "email"];
 
 
-/* ---------------------------------------------------------------------
+/* 
    3. STORAGE FUNCTIONS
-   --------------------------------------------------------------------- */
+*/
 
 // Reads saved reservations. Returns [] if nothing is saved or the data is broken.
 function loadReservations() {
@@ -112,9 +112,9 @@ function saveReservations() {
 }
 
 
-/* ---------------------------------------------------------------------
+/* 
    4. LOGIC / HELPER FUNCTIONS
-   --------------------------------------------------------------------- */
+ */
 
 // Turns a Date into "YYYY-MM-DD" using local time.
 function toDateString(date) {
@@ -178,7 +178,7 @@ function allBookings() {
   return $sampleBookings.concat($reservations);
 }
 
-// THE SHARED RULE: a seat is free if no booking has the same seat, date and hour.
+// a seat is free if no booking has the same seat, date and hour.
 // Used by F1 (open hours), F2 (disable booked seats) and F3 (re-check before saving).
 function isSeatFree(seatId, date, hour) {
   return !allBookings().some(function (b) {
@@ -252,9 +252,9 @@ function validateForm(name, phone, email) {
 }
 
 
-/* ---------------------------------------------------------------------
+/* 
    5. DISPLAY FUNCTIONS (DOM updates)
-   --------------------------------------------------------------------- */
+ */
 
 function showDates() {
   $dateList.replaceChildren();
@@ -424,9 +424,9 @@ function openDialog(dialog, trigger) {
 }
 
 
-/* ---------------------------------------------------------------------
+/* 
    6. EVENT HANDLERS (core interactions)
-   --------------------------------------------------------------------- */
+*/
 
 // F1: pick a date
 function selectDate(event) {
@@ -621,9 +621,9 @@ function handleDialogClose() {
 }
 
 
-/* ---------------------------------------------------------------------
+/* 
    7. EVENT LISTENERS
-   --------------------------------------------------------------------- */
+*/
 
 $dateList.addEventListener("click", selectDate);
 $timeList.addEventListener("click", selectTime);
@@ -651,9 +651,9 @@ FIELDS.forEach(function (field) {
 });
 
 
-/* ---------------------------------------------------------------------
+/* 
    8. STARTUP
-   --------------------------------------------------------------------- */
+*/
 
 function init() {
   $sampleBookings = makeSampleBookings();
